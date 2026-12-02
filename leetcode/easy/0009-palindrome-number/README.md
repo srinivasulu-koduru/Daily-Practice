@@ -50,27 +50,22 @@ Explanation: Reads 01 from right to left. Therefore it is not a palindrome.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 17 ms (beats 12.05%)  
-**Memory:** 45.6 MB (beats 38.42%)  
-**Submitted:** 2026-12-02T09:29:39.790Z  
+**Runtime:** 15 ms (beats 27.87%)  
+**Memory:** 45.5 MB (beats 50.82%)  
+**Submitted:** 2026-12-02T09:36:26.569Z  
 
 ```java
 class Solution {
     public boolean isPalindrome(int x) {
+       if(x<0||(x%10==0&&x!=0))
+            return false;
         int rev=0;
-        int temp=x;
-        if(temp<0) return false;
-        while(temp>0)
+        while(x>rev)
         {
-            int digit=temp%10;
-            if(rev>Integer.MAX_VALUE/10||(rev==Integer.MAX_VALUE/10&&digit>7))
-                return false;
-            if(rev<Integer.MIN_VALUE/10||(rev==Integer.MIN_VALUE/10&&digit<8))
-                return false;
-            rev=rev*10+digit;
-            temp/=10;
+            rev=rev*10+x%10;
+            x/=10;
         }
-        return rev==x;
+        return x==rev||x==rev/10;
     }
 }
 ```
