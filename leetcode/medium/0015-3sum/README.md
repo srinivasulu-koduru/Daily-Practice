@@ -10,6 +10,8 @@ Notice that the solution set must not contain duplicate triplets.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -52,39 +54,39 @@ Explanation: The only possible triplet sums up to 0.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 36 ms (beats 30.02%)  
-**Memory:** 58.9 MB (beats 91.09%)  
-**Submitted:** 2026-08-13T13:45:20.788Z  
+**Runtime:** 35 ms (beats 51.85%)  
+**Memory:** 58.5 MB (beats 85.49%)  
+**Submitted:** 2026-12-03T15:16:31.004Z  
 
 ```java
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
         List<List<Integer>> r=new ArrayList<>();
         Arrays.sort(nums);
-       int n=nums.length;
-        for(int k=0;k<n-2;k++)
+        int n=nums.length;
+        for(int i=0;i<n-2;i++)
         {
-            if(k>0&&nums[k]==nums[k-1])
-                continue;
-              int i=k+1;
-             int j=n-1;
-        while(i<j)
-        {
-            if(nums[k]+nums[i]+nums[j]==0)
+            if(i>0&&nums[i]==nums[i-1]) continue;
+            int j=i+1;
+            int k=n-1;
+            while(j<k)
             {
-              r.add(Arrays.asList(nums[k],nums[i],nums[j]));
-              while(i<j&&nums[i]==nums[i+1])
-                i++;
-            while(i<j&&nums[j]==nums[j-1])
-                j--;
-            i++;
-            j--;
+                int sum=nums[i]+nums[j]+nums[k];
+                if(sum==0)
+                {
+                    r.add(Arrays.asList(nums[i],nums[j],nums[k]));
+                    while(j<k&&nums[j]==nums[j+1])
+                        j++;
+                    while(j<k&&nums[k]==nums[k-1])
+                        k--;
+                    j++;
+                    k--;
+                }
+                else if(sum<0)
+                    j++;
+                else
+                  k--;
             }
-            else if(nums[k]+nums[i]+nums[j]<0)
-                i++;
-            else
-                j--;
-        }
         }
         return r;
     }
