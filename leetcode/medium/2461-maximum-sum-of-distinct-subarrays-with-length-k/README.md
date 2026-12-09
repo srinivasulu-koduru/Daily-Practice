@@ -53,9 +53,9 @@ We return 0 because no subarrays meet the conditions.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 18 ms  
-**Memory:** 58.1 MB  
-**Submitted:** 2026-12-09T11:16:23.616Z  
+**Runtime:** 52 ms (beats 42.06%)  
+**Memory:** 96.3 MB (beats 90.14%)  
+**Submitted:** 2026-12-09T11:16:29.452Z  
 
 ```java
 class Solution {
