@@ -38,36 +38,35 @@ Output: 9
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 93.67%)  
-**Memory:** 47.1 MB (beats 81.59%)  
-**Submitted:** 2026-12-07T10:26:07.244Z  
+**Runtime:** 1 ms (beats 95.55%)  
+**Memory:** 46.8 MB (beats 94.20%)  
+**Submitted:** 2026-12-09T15:45:25.936Z  
 
 ```java
 class Solution {
     public int trap(int[] height) {
-       int left=0;
-       int right=height.length-1;
-       int l_h=height[left];
-       int r_h=height[right];
-       int s_w=0;
-       while(left<right)
-       {
-        if(l_h<r_h)
-        {
-         left++;
-         l_h=Math.max(l_h,height[left]);
-         s_w+=l_h-height[left];
-         
-        }
-        else
-        {
-            right--;
-         r_h=Math.max(r_h,height[right]);
-         s_w+=r_h-height[right];
-        
-        }
-       }
-       return s_w ;
+      int left=0;
+      int right=height.length-1;
+      int left_max=0;
+      int right_max=0;
+      int water=0;
+      while(left<right)
+      {
+          if(height[left]<height[right])
+          {
+                 left_max=Math.max(left_max,height[left]);
+                 water+=left_max-height[left];
+                 left++;
+          }
+          else
+          {
+            right_max=Math.max(right_max,height[right]);
+                 water+=right_max-height[right];
+                 right--;
+          }
+      }
+      return water;
+
     }
 }
 ```
