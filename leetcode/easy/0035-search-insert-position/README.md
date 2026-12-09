@@ -10,6 +10,8 @@ You must write an algorithm with `O(log n)` runtime complexity.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -47,32 +49,18 @@ Output: 4
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 44.6 MB (beats 82.87%)  
-**Submitted:** 2026-10-08T06:32:20.927Z  
+**Memory:** 44.1 MB (beats 68.06%)  
+**Submitted:** 2026-12-09T16:41:35.259Z  
 
 ```java
 class Solution {
     public int searchInsert(int[] nums, int target) {
-        int start=0;
-        int end=nums.length-1;
-       // int r=-1;
-        while(start<=end)
-        {
-            int mid=(start+end)/2;
-            if(nums[mid]==target)
-            {
-                return mid;
-            }
-            else if(nums[mid]<target)
-            {
-                start=mid+1;
-            }
-            else
-            {
-                end=mid-1;
-            }
-        }
-        return start;
+      for(int i=0;i<nums.length;i++)
+      {
+        if(nums[i]>=target)
+            return i;
+      }
+      return nums.length;  
     }
 }
 ```
