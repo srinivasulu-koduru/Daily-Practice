@@ -7,18 +7,12 @@ class Solution {
       int water=0;
       while(left<right)
       {
-          if(height[left]<height[right])
-          {
+          
                  left_max=Math.max(left_max,height[left]);
                  water+=left_max-height[left];
                  left++;
-          }
-          else
-          {
-            right_max=Math.max(right_max,height[right]);
-                 water+=right_max-height[right];
-                 right--;
-          }
+          
+         
       }
       return water;
 
