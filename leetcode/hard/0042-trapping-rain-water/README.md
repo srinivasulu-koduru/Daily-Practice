@@ -38,9 +38,9 @@ Output: 9
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 95.55%)  
-**Memory:** 46.8 MB (beats 94.20%)  
-**Submitted:** 2026-12-09T15:45:25.936Z  
+**Runtime:** 0 ms  
+**Memory:** 41.9 MB  
+**Submitted:** 2026-12-09T15:46:09.687Z  
 
 ```java
 class Solution {
@@ -52,18 +52,12 @@ class Solution {
       int water=0;
       while(left<right)
       {
-          if(height[left]<height[right])
-          {
+          
                  left_max=Math.max(left_max,height[left]);
                  water+=left_max-height[left];
                  left++;
-          }
-          else
-          {
-            right_max=Math.max(right_max,height[right]);
-                 water+=right_max-height[right];
-                 right--;
-          }
+          
+         
       }
       return water;
 
