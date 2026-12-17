@@ -67,9 +67,9 @@ For [0, -3], the 1st smallest negative integer is -3.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.1 MB  
-**Submitted:** 2026-12-17T07:10:02.710Z  
+**Runtime:** 489 ms (beats 9.75%)  
+**Memory:** 182.7 MB (beats 76.90%)  
+**Submitted:** 2026-12-17T07:10:12.961Z  
 
 ```java
 class Solution {
@@ -92,7 +92,7 @@ class Solution {
             if(map.containsKey(j))
             {
                 y-=map.get(j);
-                if(y==0)
+                if(y<=0)
                 {
                     r[index++]=j;
                     flag=false;
