@@ -1,6 +1,6 @@
 class Solution {
     public double findMaxAverage(int[] nums, int k) {
-        double r=0;
+        double r=Integer.MIN_VALUE;
          double sum=0;
         for(int i=0;i<k;i++)
         {
