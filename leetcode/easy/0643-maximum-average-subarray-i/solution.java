@@ -6,12 +6,12 @@ class Solution {
         {
             sum+=nums[i];
         }
-        r=Math.max(r,sum/k);
+        r=Math.max(r,sum);
         for(int i=k;i<nums.length;i++)
         {
              sum=sum+nums[i]-nums[i-k];
-             r=Math.max(r,sum/k);
+             r=Math.max(r,sum);
         }
-   return r;
+   return r/k;
     }
 }
