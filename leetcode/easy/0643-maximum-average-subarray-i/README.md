@@ -40,14 +40,14 @@ Output: 5.00000
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 44.7 MB  
-**Submitted:** 2026-12-17T06:38:23.913Z  
+**Runtime:** 5 ms (beats 35.51%)  
+**Memory:** 69 MB (beats 77.07%)  
+**Submitted:** 2026-12-17T06:38:28.442Z  
 
 ```java
 class Solution {
     public double findMaxAverage(int[] nums, int k) {
-        double r=0;
+        double r=Integer.MIN_VALUE;
          double sum=0;
         for(int i=0;i<k;i++)
         {
