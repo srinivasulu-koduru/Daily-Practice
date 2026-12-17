@@ -18,7 +18,7 @@ class Solution {
             if(map.containsKey(j))
             {
                 y-=map.get(j);
-                if(y==0)
+                if(y<=0)
                 {
                     r[index++]=j;
                     flag=false;
