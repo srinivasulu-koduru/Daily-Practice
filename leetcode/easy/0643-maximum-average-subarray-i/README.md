@@ -41,8 +41,8 @@ Output: 5.00000
 
 **Language:** Java  
 **Runtime:** 5 ms (beats 35.51%)  
-**Memory:** 69 MB (beats 77.07%)  
-**Submitted:** 2026-12-17T06:38:28.442Z  
+**Memory:** 68.9 MB (beats 77.07%)  
+**Submitted:** 2026-12-17T06:39:29.672Z  
 
 ```java
 class Solution {
@@ -53,13 +53,13 @@ class Solution {
         {
             sum+=nums[i];
         }
-        r=Math.max(r,sum/k);
+        r=Math.max(r,sum);
         for(int i=k;i<nums.length;i++)
         {
              sum=sum+nums[i]-nums[i-k];
-             r=Math.max(r,sum/k);
+             r=Math.max(r,sum);
         }
-   return r;
+   return r/k;
     }
 }
 ```
