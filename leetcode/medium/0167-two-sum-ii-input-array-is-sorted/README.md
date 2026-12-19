@@ -56,27 +56,26 @@ Explanation: The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We ret
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 98.88%)  
-**Memory:** 47.6 MB (beats 86.73%)  
-**Submitted:** 2026-12-19T15:57:11.195Z  
+**Runtime:** 7 ms (beats 5.55%)  
+**Memory:** 49.9 MB (beats 5.05%)  
+**Submitted:** 2026-12-19T16:12:55.272Z  
 
 ```java
 class Solution {
     public int[] twoSum(int[] a, int target) {
-      int i=0;
-      int j=a.length-1;
-    while(i<j)
-    {
-      int sum=a[i]+a[j];
-      if(sum==target)
-        return (new int[]{i+1,j+1});
-      else if(sum>target)
-        j--;
-     else
-      i++;
-    }
-    return (new int[]{0,0});
-    }
+     HashMap<Integer,Integer> map=new HashMap<>();
+     for(int i=0;i<a.length;i++)
+     {
+         map.put(a[i],i);
+     }
+     for(int i=0;i<a.length;i++)
+     {
+          int req=target-a[i];
+          if(map.containsKey(req))
+            return (new int[]{i+1,map.get(req)+1});
+     }
+     return (new int[]{0,0});
+}
 }
 ```
 
