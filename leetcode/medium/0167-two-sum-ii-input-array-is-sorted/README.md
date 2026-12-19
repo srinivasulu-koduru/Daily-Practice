@@ -4,13 +4,13 @@
 
 ## Problem
 
-You are given a  **1-indexed**  array of integers `numbers` that is already  **sorted in non-decreasing order**.
+You are given a **1-indexed** array of integers `numbers` that is already **sorted in non-decreasing order**.
 
-Find  **two**  numbers such that they add up to a specific `target` number. Let these two numbers be `numbers[index1]` and `numbers[index2]` where `1 <= index1 < index2 <= numbers.length`.
+Find **two** numbers such that they add up to a specific `target` number. Let these two numbers be `numbers[index1]` and `numbers[index2]` where `1 <= index1 < index2 <= numbers.length`.
 
 Return the indices of the two numbers `index1` and `index2` as an integer array `[index1, index2]` of length 2.
 
-The tests are generated such that there is  **exactly one solution**. You  **may not**  use the same element twice.
+The tests are generated such that there is **exactly one solution**. You **may not** use the same element twice.
 
 Your solution must use only constant extra space.
 
@@ -47,36 +47,35 @@ Explanation: The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We ret
 
  **Constraints:** 
 
-- 2 <= numbers.length <= 3 * 104
-- -1000 <= numbers[i] <= 1000
-- numbers is sorted in non-decreasing order.
-- -1000 <= target <= 1000
-- The tests are generated such that there is exactly one solution.
+- `2 <= numbers.length <= 3 * 104`
+- `-1000 <= numbers[i] <= 1000`
+- `numbers` is sorted in **non-decreasing order**.
+- `-1000 <= target <= 1000`
+- The tests are generated such that there is **exactly one solution**.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 9 ms (beats 5.21%)  
-**Memory:** 48.9 MB (beats 5.78%)  
-**Submitted:** 2026-12-09T13:26:46.947Z  
+**Runtime:** 2 ms (beats 98.88%)  
+**Memory:** 47.6 MB (beats 86.73%)  
+**Submitted:** 2026-12-19T15:57:11.195Z  
 
 ```java
 class Solution {
-    public int[] twoSum(int[] numbers, int target) {
-        HashMap<Integer,Integer> map=new HashMap<>();
-        for(int i=0;i<numbers.length;i++)
-        {
-            map.put(numbers[i],i);
-        }
-        for(int i=0;i<numbers.length;i++)
-        {
-            int diff=target-numbers[i];
-            if(map.containsKey(diff))
-            {
-                return (new int[]{i+1,map.get(diff)+1});
-            }
-        }
-        return (new int[]{1,1});
+    public int[] twoSum(int[] a, int target) {
+      int i=0;
+      int j=a.length-1;
+    while(i<j)
+    {
+      int sum=a[i]+a[j];
+      if(sum==target)
+        return (new int[]{i+1,j+1});
+      else if(sum>target)
+        j--;
+     else
+      i++;
+    }
+    return (new int[]{0,0});
     }
 }
 ```
