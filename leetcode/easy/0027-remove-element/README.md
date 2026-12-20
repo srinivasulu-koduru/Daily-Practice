@@ -70,8 +70,8 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43 MB (beats 54.64%)  
-**Submitted:** 2026-12-20T17:16:50.557Z  
+**Memory:** 43.3 MB (beats 8.20%)  
+**Submitted:** 2026-12-20T17:27:19.651Z  
 
 ```java
 class Solution {
@@ -83,7 +83,8 @@ class Solution {
        {
            if(nums[i]!=val)
            {
-              nums[j++]=nums[i];
+              nums[j]=nums[i];
+              j=j+1;
            }
            i++;
        }
