@@ -7,7 +7,8 @@ class Solution {
        {
            if(nums[i]!=val)
            {
-              nums[j++]=nums[i];
+              nums[j]=nums[i];
+              j=j+1;
            }
            i++;
        }
