@@ -48,9 +48,9 @@ Output: [1]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms  
-**Memory:** 42.4 MB  
-**Submitted:** 2026-12-21T15:06:32.611Z  
+**Runtime:** 81 ms (beats 9.21%)  
+**Memory:** 143.1 MB (beats 72.27%)  
+**Submitted:** 2026-12-21T15:06:47.938Z  
 
 ```java
 class Solution {
@@ -67,7 +67,7 @@ class Solution {
          {
              int start=i-k+1;
              pq.offer(i);
-             while(pq.isEmpty()&&pq.peek()<start)
+             while(!pq.isEmpty()&&pq.peek()<start)
              {
                 pq.poll();
              }
