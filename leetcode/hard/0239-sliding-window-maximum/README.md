@@ -48,31 +48,30 @@ Output: [1]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 81 ms (beats 9.21%)  
-**Memory:** 143.1 MB (beats 72.27%)  
-**Submitted:** 2026-12-21T15:06:47.938Z  
+**Runtime:** 85 ms (beats 7.20%)  
+**Memory:** 143.3 MB (beats 65.27%)  
+**Submitted:** 2026-12-23T09:43:27.657Z  
 
 ```java
 class Solution {
     public int[] maxSlidingWindow(int[] nums, int k) {
         int[] r=new int[nums.length-k+1];
-        PriorityQueue<Integer> pq=new PriorityQueue<>((a,b)->(nums[b]-nums[a]));
         int index=0;
-         for(int i=0;i<k;i++)
-         {
-            pq.offer(i);
-         }
-         r[index++]=nums[pq.peek()];
-         for(int i=k;i<nums.length;i++)
-         {
-             int start=i-k+1;
+        PriorityQueue<Integer> pq=new PriorityQueue<>((a,b)->(nums[b]-nums[a]));
+        for(int i=0;i<k;i++)
+        {
              pq.offer(i);
-             while(!pq.isEmpty()&&pq.peek()<start)
-             {
-                pq.poll();
-             }
-             r[index++]=nums[pq.peek()];
-         }
+        }
+        r[index++]=nums[pq.peek()];
+        for(int i=k;i<nums.length;i++)
+        {
+            int start=i-k+1;
+            pq.offer(i);
+            while(!pq.isEmpty()&&pq.peek()<start){
+                        pq.poll();
+            }     
+            r[index++]=nums[pq.peek()];
+       }
         return r;
     }
 }
