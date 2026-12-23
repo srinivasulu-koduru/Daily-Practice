@@ -12,7 +12,7 @@ class Solution {
         {
             int start=i-k+1;
             pq.offer(i);
-            while(!pq.isEmpty()&&pq.peek()<start){
+            while(!pq.isEmpty()&&!(pq.peek()>=start)){
                         pq.poll();
             }     
             r[index++]=nums[pq.peek()];
