@@ -78,7 +78,7 @@ class MyLinkedList {
     }
     
     public void deleteAtIndex(int index) {
-        if(index>size)
+        if(index>=size)
         {
               return;
         }
