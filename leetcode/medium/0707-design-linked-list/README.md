@@ -48,9 +48,9 @@ myLinkedList.get(1); // return 3
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.2 MB  
-**Submitted:** 2026-12-24T13:46:02.196Z  
+**Runtime:** 10 ms (beats 63.35%)  
+**Memory:** 46.5 MB (beats 35.97%)  
+**Submitted:** 2026-12-24T13:46:07.809Z  
 
 ```java
 class node
@@ -133,7 +133,7 @@ class MyLinkedList {
     }
     
     public void deleteAtIndex(int index) {
-        if(index>size)
+        if(index>=size)
         {
               return;
         }
