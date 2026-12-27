@@ -8,9 +8,9 @@ You are given an integer array `height` of length `n`. There are `n` vertical li
 
 Find two lines that together with the x-axis form a container, such that the container contains the most water.
 
-Return  *the maximum amount of water a container can store*.
+Return *the maximum amount of water a container can store*.
 
- **Notice**  that you may not slant the container.
+ **Notice** that you may not slant the container.
 
  
 
@@ -37,40 +37,40 @@ Output: 1
 
  **Constraints:** 
 
-- n == height.length
-- 2 <= n <= 105
-- 0 <= height[i] <= 104
+- `n == height.length`
+- `2 <= n <= 105`
+- `0 <= height[i] <= 104`
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 5 ms (beats 84.27%)  
-**Memory:** 76.4 MB (beats 95.18%)  
-**Submitted:** 2026-12-07T07:58:13.406Z  
+**Runtime:** 4 ms (beats 95.73%)  
+**Memory:** 76.8 MB (beats 45.59%)  
+**Submitted:** 2026-12-27T16:15:27.677Z  
 
 ```java
 class Solution {
-    public int maxArea(int[] height) {
-       int r=0;
-       int i=0;
-       int j=height.length-1;
-       while(i<j)
-       {
-         int h=min(height[i],height[j]);
-         int b=j-i;
-         r=Math.max(r,h*b);
-         if(height[i]>height[j])
-            j--;
-        else
-            i++;
-       }
-       return r;
-    }
-    static int min(int a,int b)
+   static  int min(int a,int b)
     {
-        if(a>b) return b;
+        if(a>b)  return b;
         else return a;
     }
+    public int maxArea(int[] height) {
+        int i=0;
+        int j=height.length-1;
+        int max=-1;
+        while(i<j)
+        {
+        int h=min(height[i],height[j]);
+        int b=j-i;
+        int a=h*b;
+        if(a>max)
+            max=a;
+        if(height[i]>height[j])   j--;
+        else   i++;
+        }
+  return max;
+}
 }
 ```
 
