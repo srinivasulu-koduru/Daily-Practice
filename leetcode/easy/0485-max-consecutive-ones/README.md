@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given a binary array `nums`, return  *the maximum number of consecutive* `1` *'s in the array*.
+Given a binary array `nums`, return *the maximum number of consecutive* `1` *'s in the array*.
 
  
 
@@ -31,34 +31,28 @@ Output: 2
 
  **Constraints:** 
 
-- 1 <= nums.length <= 105
-- nums[i] is either 0 or 1.
+- `1 <= nums.length <= 105`
+- `nums[i]` is either `0` or `1`.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 62.23%)  
-**Memory:** 52.1 MB (beats 53.08%)  
-**Submitted:** 2026-12-08T07:40:19.341Z  
+**Runtime:** 3 ms (beats 62.45%)  
+**Memory:** 51.9 MB (beats 78.68%)  
+**Submitted:** 2026-12-28T16:41:59.823Z  
 
 ```java
 class Solution {
     public int findMaxConsecutiveOnes(int[] nums) {
-        int max_one=0;
-        int count=0;
-        for(int i=0;i<nums.length;i++)
-        {
-            if(nums[i]==1)
-            {
-                count++;
-                max_one=Math.max(count,max_one);
-            }
-            else
-            {
-                count=0;
-            }
-        }
-        return max_one;
+       int max_one=0;
+       int p_count=0;
+       for(int i=0;i<nums.length;i++)
+       {
+            if(nums[i]==1)  p_count++;
+            else  p_count=0;
+         max_one=Math.max(max_one,p_count);
+       }
+       return max_one;
     }
 }
 ```
